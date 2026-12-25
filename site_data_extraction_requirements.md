@@ -4,7 +4,21 @@
 
 Include all patients with at least one antinuclear antibody (ANA) test result reported as **Positive**. Extract all historical records for the fields below and report the date range covered.
 
-### 1.1 Patient groups
+### 1.1 ANA test records
+
+Provide one row per ANA test, including repeat tests. Report test result dates and encounter dates separately.
+
+| Field | Description |
+|---|---|
+| Patient ID | De-identified patient identifier, consistent across all tables |
+| Test name/code | Original ANA test name and local code or LOINC |
+| Result | Original test result |
+| Titer | Original titer, such as `1:80`, `1:160`, or `1:320`, preserving `<` and `>` symbols |
+| Result date/time | Date and time of the test result |
+| Reference range | Laboratory reference range or positivity cutoff |
+| Test method | Assay method |
+
+### 1.2 Patient groups
 
 Assign each patient to the first group they qualify for, in the order below. Return one row per patient with the de-identified Patient ID and group number (`1`, `2`, or `3`). Leave the group blank for patients who meet none of the criteria.
 
@@ -28,7 +42,7 @@ Exclude Group 1. Include patients with **at least 2 diagnosis records** in total
 
 Exclude Groups 1 and 2. Include patients with **fewer than 3 rheumatology encounters** and **no diagnosis records** matching [Table 1](#table-1) or [Table 2](#table-2).
 
-### 1.2 ICD-10 codes for Groups 2 and 3
+### 1.3 ICD-10 codes for Groups 2 and 3
 
 #### Table 1
 
@@ -236,20 +250,6 @@ M77.2  M77.20  M77.21  M77.22
 ```
 
 </details>
-
-### 1.3 ANA test records
-
-Provide one row per ANA test, including repeat tests. Report test result dates and encounter dates separately.
-
-| Field | Description |
-|---|---|
-| Patient ID | De-identified patient identifier, consistent across all tables |
-| Test name/code | Original ANA test name and local code or LOINC |
-| Result | Original test result |
-| Titer | Original titer, such as `1:80`, `1:160`, or `1:320`, preserving `<` and `>` symbols |
-| Result date/time | Date and time of the test result |
-| Reference range | Laboratory reference range or positivity cutoff |
-| Test method | Assay method |
 
 ## 2. Structured Data
 
